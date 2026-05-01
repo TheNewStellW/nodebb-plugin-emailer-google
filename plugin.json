@@ -1,0 +1,16 @@
+{
+	"id": "nodebb-plugin-emailer-google",
+	"url": "https://github.com/TheNewStellW/nodebb-plugin-emailer-gmail-oauth2",
+	"library": "./library.js",
+	"staticDirs": { "static": "./static" },
+	"templates": "templates",
+	"modules": {
+		"../admin/plugins/emailer-google.js": "static/lib/admin.js"
+	},
+	"hooks": [
+		{ "hook": "static:app.load",           "method": "init" },
+		{ "hook": "filter:admin.header.build", "method": "addAdminNavigation" },
+		{ "hook": "static:email.send",         "method": "send" },
+		{ "hook": "action:settings.set",       "method": "onSettingsChange" }
+	]
+}
